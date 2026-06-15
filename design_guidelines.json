@@ -1,0 +1,185 @@
+{
+  "theme_and_archetype": {
+    "domain": "Financial literacy app for underprivileged Indians",
+    "theme": "Light",
+    "archetype": "1 (Organic & Earthy / Trust & Stability)",
+    "mood": "Government-grade, trustworthy, accessible, clean, and high-contrast."
+  },
+  "colors": {
+    "primary": "#0A1E4F",
+    "primary_light": "#1A2340",
+    "accent": "#2E63F6",
+    "background": "#F0F2F7",
+    "surface": "#F4F7FE",
+    "success": "#138808",
+    "warning": "#F5A623",
+    "error": "#D32F2F",
+    "text_primary": "#0A1E4F",
+    "text_secondary": "#4A5568",
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "fontFamily": "System",
+    "guidelines": "Use large readable text for low-literacy users. React Native 'System' font is preferred to ensure optimal native rendering for English, Hindi, and Bengali.",
+    "styles": {
+      "h1": {
+        "fontSize": 28,
+        "fontWeight": "800",
+        "lineHeight": 34,
+        "color": "#0A1E4F",
+        "letterSpacing": 0.5
+      },
+      "h2": {
+        "fontSize": 24,
+        "fontWeight": "700",
+        "lineHeight": 30,
+        "color": "#0A1E4F"
+      },
+      "h3": {
+        "fontSize": 22,
+        "fontWeight": "600",
+        "lineHeight": 28,
+        "color": "#1A2340"
+      },
+      "bodyLarge": {
+        "fontSize": 20,
+        "fontWeight": "400",
+        "lineHeight": 28,
+        "color": "#1A2340"
+      },
+      "body": {
+        "fontSize": 18,
+        "fontWeight": "400",
+        "lineHeight": 26,
+        "color": "#1A2340"
+      },
+      "caption": {
+        "fontSize": 16,
+        "fontWeight": "500",
+        "lineHeight": 22,
+        "color": "#4A5568"
+      }
+    }
+  },
+  "spacing_and_layout": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48,
+    "guidelines": "Generous spacing. Simple flat hierarchy. Avoid deep nesting or complex overlapping elements."
+  },
+  "components": {
+    "container": {
+      "flex": 1,
+      "backgroundColor": "#F0F2F7",
+      "padding": 16
+    },
+    "card": {
+      "backgroundColor": "#F4F7FE",
+      "borderRadius": 12,
+      "padding": 20,
+      "borderWidth": 1,
+      "borderColor": "#E2E8F0",
+      "marginBottom": 16,
+      "elevation": 0
+    },
+    "buttonPrimary": {
+      "backgroundColor": "#2E63F6",
+      "borderRadius": 8,
+      "paddingVertical": 16,
+      "paddingHorizontal": 24,
+      "minHeight": 56,
+      "alignItems": "center",
+      "justifyContent": "center",
+      "flexDirection": "row",
+      "gap": 8
+    },
+    "buttonPrimaryText": {
+      "color": "#FFFFFF",
+      "fontSize": 20,
+      "fontWeight": "700"
+    },
+    "buttonOutline": {
+      "backgroundColor": "transparent",
+      "borderWidth": 2,
+      "borderColor": "#2E63F6",
+      "borderRadius": 8,
+      "paddingVertical": 16,
+      "paddingHorizontal": 24,
+      "minHeight": 56,
+      "alignItems": "center",
+      "justifyContent": "center",
+      "flexDirection": "row",
+      "gap": 8
+    },
+    "input": {
+      "backgroundColor": "#FFFFFF",
+      "borderWidth": 1,
+      "borderColor": "#A0AEC0",
+      "borderRadius": 8,
+      "padding": 16,
+      "fontSize": 18,
+      "minHeight": 56,
+      "color": "#0A1E4F"
+    },
+    "bottomTab": {
+      "backgroundColor": "#FFFFFF",
+      "borderTopWidth": 1,
+      "borderTopColor": "#E2E8F0",
+      "minHeight": 64,
+      "paddingBottom": 8,
+      "paddingTop": 8
+    },
+    "chatbotBubbleUser": {
+      "backgroundColor": "#2E63F6",
+      "borderRadius": 16,
+      "borderBottomRightRadius": 4,
+      "padding": 16,
+      "alignSelf": "flex-end",
+      "maxWidth": "80%"
+    },
+    "chatbotBubbleBot": {
+      "backgroundColor": "#F4F7FE",
+      "borderRadius": 16,
+      "borderBottomLeftRadius": 4,
+      "padding": 16,
+      "borderWidth": 1,
+      "borderColor": "#E2E8F0",
+      "alignSelf": "flex-start",
+      "maxWidth": "80%"
+    }
+  },
+  "accessibility_and_ux": {
+    "touch_targets": "Minimum 48x48 points for all interactive elements to accommodate rough usage.",
+    "tts_button": "Include a prominent 'lucide-react-native' Volume2 or Play icon on every content card for Tap-to-Listen Text-to-Speech.",
+    "voice_input": "Include a prominent Mic icon in Chatbot and any Search/Input area to favor voice over typing.",
+    "language_switcher": "Must be accessible globally from the top right header (Pill or Dropdown).",
+    "offline_support": "Visual badge or icon (CloudOff) to indicate downloaded/cached content in the Learn section.",
+    "testing": "Apply data-testid (which maps to testID in React Native) to all interactive elements for robust QA."
+  },
+  "media_urls": {
+    "logo": {
+      "url": "backend/static/Logo.png",
+      "description": "Primary brand logo. Load locally from backend or static assets."
+    },
+    "farmer_hero": {
+      "url": "https://images.pexels.com/photos/29039798/pexels-photo-29039798.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Image of an Indian farmer. Useful for Government Schemes 'Agriculture' categories or Learn section placeholders."
+    },
+    "family_hero": {
+      "url": "https://images.unsplash.com/photo-1529180979161-06b8b6d6f2be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBmYW1pbHl8ZW58MHx8fHwxNzgxNTAyOTYwfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Image of an Indian family. Useful for Home screen hero or Insurance scheme cards."
+    }
+  },
+  "instructions_to_main_agent": [
+    "This is an EXPO REACT NATIVE app. DO NOT use Tailwind CSS classes.",
+    "Use StyleSheet.create() for all styling. Refer to the 'components' section for exact React Native style objects.",
+    "Use lucide-react-native for all icons.",
+    "Ensure bottom tabs and drawer navigation are properly configured for Home, Learn, Schemes, Calculator, Chatbot.",
+    "Embed TTS functionality (expo-speech) and trigger it via the Volume2 icons.",
+    "Use high contrast colors as defined. Do NOT use gradients or complex shadows; keep UI flat and fast for low-end devices.",
+    "Include standard testIDs like data-testid='login-button' -> testID='login-button'."
+  ]
+}
