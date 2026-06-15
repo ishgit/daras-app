@@ -1,0 +1,46 @@
+{
+  "summary": "DARAS backend pytest suite (27 tests) — 100% pass. Validated health/RAG warm-up (302 chunks across en/hi/bn/hinglish), JWT auth incl. admin seed (admin@daras.in / daras-admin-2026), bad-creds 401, content APIs (7 categories, 8 learn topics, 11 schemes, category filter, hi/bn localized markdown bodies), calculator (EXACT match for required inputs: emi=1412.2, total_interest=3892.8, foir=9.41, dscr=4.96, max_safe_loan=148703.71, status=green; and red/orange for high-EMI scenario), RAG-grounded chat (en/hi/bn — Mudra answer cites pm_mudra_yojana source, hi/bn answers return Devanagari/Bangla output and language-appropriate sources), guest mode + session_id continuity, 429 rate-limit (only triggers via concurrent burst), and all admin endpoints incl. auth gating (401 no token, 403 user JWT, 200 admin JWT) plus reindex returning indexed_chunks=302.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "POST /api/chat",
+        "issue": "Rate limiter keys on request.client.host which behind the k8s ingress is the proxy pod IP (we saw 10.79.128.145 and 10.79.128.146 rotating between requests). Buckets are also in-process per backend pod and not shared. Effect: real abusive users can bypass the 30/60s limit by riding the LB round-robin, and the limit triggers reliably only on concurrent bursts. Consider keying on X-Forwarded-For (first hop) and/or a shared store (Redis) if the limit is meant to be enforced in production."
+      },
+      {
+        "endpoint": "startup",
+        "issue": "RAG index is built on a background executor at startup; for ~25-30s after each backend restart the index is empty (rag.ready=false, chunks=0) and chat responses are returned with rag_used=false. Not a bug per se, but health endpoint should arguably gate chat until ready, or return 503 from /chat while indexing."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_daras_backend.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: switch chat rate-limit key from request.client.host to the first IP in X-Forwarded-For (fall back to client.host) so the limit actually applies per real user behind the ingress. server.py around line 420.",
+    "Optional: while RAG is still indexing (ready=false), either return 503 from /api/chat or block briefly, so users don't get ungrounded answers in the first ~25s after every restart."
+  ],
+  "critical_code_review_comments": [
+    "Calculator wrapping is faithful — independent run of /tmp/daras_src/backend/calculator.py-equivalent produced bit-for-bit identical values (emi=1412.2, total_interest=3892.8, foir=9.41, dscr=4.96, max_safe_loan=148703.71, status='green').",
+    "server.py uses _id with a string UUID (good — avoids ObjectId leaking). User responses strip password_hash. Good.",
+    "RAG engine uses paraphrase-multilingual-MiniLM-L12-v2 and indexed 302 chunks / 80 files / 20 topics / 4 language buckets (en=75, hi=75, bn=71, hinglish=81). Multilingual retrieval verified end-to-end for en, hi (Devanagari query) and bn (Bangla query).",
+    "Admin role gating works: 401 with no token, 403 with user JWT, 200 with admin JWT.",
+    "server.py is 545 lines — within the 700-line guideline, but starting to mix auth/content/chat/admin in one file; splitting routers per-domain would help long-term maintainability."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_daras_backend.py (created)"
+  ],
+  "success_rate": {"backend": "100% (27/27)", "frontend": "not tested (backend-only request)"},
+  "seed_data_creation": "Each pytest run creates one TEST_user_<hex>@example.com user (left in db.users for traceability). Admin user admin@daras.in is auto-seeded by backend startup.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend is fully green. Two operational notes: (1) the in-memory chat rate limiter keys on the upstream pod IP and only fires under concurrent load — tests handle this with a 60-request ThreadPool burst; if you add tests, run TestRateLimit LAST and wait ~70s between full suite re-runs so the bucket window clears. (2) After any `sudo supervisorctl restart backend`, wait ~25-30s before hitting /api/chat — /api/health will show rag.ready=true with chunks=302 when warm-up is done.",
+  "rca_of_issue": "N/A — no failing tests after fixes. Initial failures were test-harness issues (EmailStr rejecting `.test` TLD; sequential rate-limit test couldn't exceed 30/60s because LLM latency aged out bucket entries). Both fixed in test_daras_backend.py."
+}

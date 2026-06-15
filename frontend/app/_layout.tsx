@@ -1,7 +1,11 @@
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { I18nProvider } from "@/src/lib/i18n";
+import { AuthProvider } from "@/src/lib/auth";
 import { useIconFonts } from "@/src/hooks/use-icon-fonts";
 
 // Keep the native splash visible from cold start until icon fonts register.
@@ -14,14 +18,28 @@ export default function RootLayout() {
   const [loaded, error] = useIconFonts();
 
   useEffect(() => {
-    if (loaded || error) {
-      SplashScreen.hideAsync();
-    }
+    if (loaded || error) SplashScreen.hideAsync();
   }, [loaded, error]);
 
-  // If the CDN is unreachable we fall through on error rather than wedging
-  // the app — icons will tofu, but the app still boots.
   if (!loaded && !error) return null;
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <SafeAreaProvider>
+      <I18nProvider>
+        <AuthProvider>
+          <StatusBar style="dark" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F0F2F7" } }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="login" options={{ presentation: "card" }} />
+            <Stack.Screen name="register" options={{ presentation: "card" }} />
+            <Stack.Screen name="about" />
+            <Stack.Screen name="privacy" />
+            <Stack.Screen name="learn/[slug]" />
+            <Stack.Screen name="schemes/[slug]" />
+            <Stack.Screen name="admin" />
+          </Stack>
+        </AuthProvider>
+      </I18nProvider>
+    </SafeAreaProvider>
+  );
 }
